@@ -1,6 +1,37 @@
-# 夹爪DM4310的PID整定
+[English](#english) | [中文](#中文)
 
 ![C](https://img.shields.io/badge/C-111111?style=flat-square) ![CAN 2](https://img.shields.io/badge/CAN_2-555555?style=flat-square)
+
+---
+
+## English
+
+# PID Tuning for the Gripper's DM4310
+
+It controls a Damiao DM4310 over CAN2, with motor ID 1.
+
+| Item | Details |
+|---|---|
+| Motor | Damiao DM4310 |
+| Bus | CAN2 |
+| Motor ID | 1 |
+| Control mode | Speed-position mode (angle control): given a target angle and a speed limit |
+| PID | Built into the motor driver; gains are tuned over CAN through the gain registers (0x19 to 0x1C) |
+| Position-loop KP | 94 |
+| Speed limit | 4 rad/s |
+
+It uses the team BSP's `DM_J4310.h`, `Motor.h`, `Task_Can.h`, and `User_CAN.c`; the BSP is not in this repo.
+
+## Files
+
+- `Gripper_Test.c`: the test task itself — enabling the motor, setting the target angle, automatic opening and closing, and parameter read/write are all in here
+- `Gripper_Test.h`: declarations of the variables you watch while debugging
+
+---
+
+## 中文
+
+# 夹爪DM4310的PID整定
 
 控制的是达妙DM4310，走CAN2，电机ID是1。
 
